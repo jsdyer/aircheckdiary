@@ -110,6 +110,12 @@ function draw() {
   const select = el('time'); select.replaceChildren();
   for (const t of times) option(select, t, clock(t));
   select.value = String(state.t);
+  const stations = state.a + ' vs ' + state.b;
+  const month = new Date(state.date + 'T12:00:00Z').toLocaleDateString('en-CA',
+    {month:'long', year:'numeric', timeZone:'UTC'});
+  el('archivePeriod').textContent = 'Television logs · ' + month;
+  el('compHeading').textContent = stations + ' at local time';
+  document.title = stations + ' · ' + state.date + ' · Local TV logs · CoolCode';
   el('when').textContent = dateLabel(state.date) + ' · ' + clock(state.t) + ' on each station clock';
   el('cards').replaceChildren(stationCard(state.a, dayA), stationCard(state.b, dayB));
   el('schedules').replaceChildren(fullSchedule(state.a, dayA), fullSchedule(state.b, dayB));
@@ -151,6 +157,10 @@ async function load() {
     el('notice').textContent = ''; draw(); search();
   } catch (error) {
     if (run !== version) return;
+    document.title = 'Halifax and Vancouver Television Logs · CoolCode';
+    el('archivePeriod').textContent = 'Television logs';
+    el('compHeading').textContent = 'Comparison unavailable';
+    el('when').textContent = '';
     el('cards').replaceChildren(); el('schedules').replaceChildren(); el('matches').replaceChildren();
     el('notice').textContent = error.message + '. Reload to try again.';
   }

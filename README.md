@@ -3,7 +3,7 @@
 Compare Canadian television schedules on the local station clock, search a full month of titles and inspect the source rows for an airing. [Open Aircheck Diary](https://coolcode.ca/aircheckdiary/)
 
 <!-- coolcode:guide -->
-Compare September 1, 2026 at 8 p.m. Halifax’s CJCH logged Password while Vancouver’s CIVT logged Jeopardy! Masters. At 10 p.m. the titles trade places. Open a program’s source rows to see the commercial spots and segments filed inside its slot.
+The heading identifies the television log month and both call signs. Times follow each station’s local clock. Compare September 1, 2026 at 8 p.m. Halifax’s CJCH logged Password while Vancouver’s CIVT logged Jeopardy! Masters. At 10 p.m. the titles trade places. Open a program’s source rows to see the commercial spots and segments filed inside its slot.
 The official catalogue is checked separately from the retained archive date; an unpublished next month is reported as awaiting publication.
 <!-- /coolcode:guide -->
 

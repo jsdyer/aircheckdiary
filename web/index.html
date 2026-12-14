@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Browse Canadian television logs from Halifax and Vancouver. Find a title, compare local airtimes and inspect the original record.">
-  <title>Halifax and Vancouver Radio Broadcast Logs · CoolCode</title>
+  <title>Halifax and Vancouver Television Logs · CoolCode</title>
   <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/aircheckdiary/">
@@ -20,7 +20,7 @@
   </section>
   <p id="notice" role="status"></p>
   <section id="comparison" aria-labelledby="compHeading">
-    <div class="sectionhead"><div><p class="kicker">Side by side</p><h2 id="compHeading">The local listings</h2></div><label class="picktime">Jump to local time<select id="time"></select></label></div>
+    <div class="sectionhead"><div><p class="kicker" id="archivePeriod">Television logs</p><h2 id="compHeading" aria-describedby="archivePeriod when">The local listings</h2></div><label class="picktime">Jump to local time<select id="time"></select></label></div>
     <p id="when"></p><div class="grid" id="cards" aria-live="polite"></div>
   </section>
   <section class="search" aria-labelledby="findHeading"><p class="kicker">Title index</p><h2 id="findHeading">Find a broadcast</h2><label id="searchLabel" for="query">Search titles across four stations</label><input id="query" type="search" autocomplete="off" placeholder="Try Still Standing or Password"><p id="matchCount" role="status"></p><div id="matches"></div><button id="more" hidden>Show more matches</button></section>
