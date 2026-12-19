@@ -1,0 +1,14 @@
+{
+  "month": "2026-10",
+  "url": "https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/2026/2026-10.zip",
+  "retrieved": "2026-12-19",
+  "archiveBytes": 74650344,
+  "sha256": "54c6c1bde727dc39994dbe0583ee1055d4e43360195e393665b134d526e39136",
+  "files": {
+    "CJCH": "2026-10\\CJCH_202610_132943347.log",
+    "CIVT": "2026-10\\CIVT_202610_132846674.log",
+    "CBHT": "2026-10\\CBHT_202610_101121134.log",
+    "CBUT": "2026-10\\CBUT_202610_113259242.log"
+  },
+  "archiveLogs": 218
+}
