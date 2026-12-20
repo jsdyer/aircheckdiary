@@ -4,27 +4,59 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Browse Canadian television logs from Halifax and Vancouver. Find a title, compare local airtimes and inspect the original record.">
   <title>Halifax and Vancouver Television Logs · CoolCode</title>
-  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=guide"><script type="module" src="./app.mjs?v=guide"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/aircheckdiary/">
 </head>
 <body>
-<header class="mast"><a href="https://coolcode.ca/">CoolCode</a><span>Television archive</span></header>
+<header class="mast">
+  <a href="https://coolcode.ca/">CoolCode</a>
+  <nav aria-label="Browse listings"><a href="#evening">Evening guide</a><a href="#findHeading">Find a title</a><a href="#scheduleHeading">Full day</a></nav>
+</header>
 <main>
-  <header class="cover"><div><p class="kicker">Canadian television logs</p><h1>Aircheck Diary</h1><p>What was on in Halifax and Vancouver at the same local hour?</p></div><div class="testcard" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+  <header class="cover">
+    <p class="kicker">Canadian television logs</p>
+    <h1>Aircheck <em>Diary</em></h1>
+    <p class="intro">What was on in Halifax and Vancouver at the same local hour?</p>
+    <img class="television" src="./television.svg" width="430" height="228" alt="">
+  </header>
   <section aria-label="Choose a comparison" class="controls">
-    <label>Broadcast date<select id="date"></select></label>
+    <div class="date-control">
+      <label for="date">Broadcast date</label>
+      <div class="dial">
+        <button type="button" id="prevDay" aria-label="Previous broadcast date" disabled>‹</button>
+        <select id="date"></select>
+        <button type="button" id="nextDay" aria-label="Next broadcast date" disabled>›</button>
+      </div>
+    </div>
     <label>First station<select id="a"></select></label>
+    <button type="button" id="swap" title="Swap stations" aria-label="Swap stations" disabled>⇄</button>
     <label>Compare with<select id="b"></select></label>
-    <button id="share" type="button">Copy comparison link</button>
+    <label class="picktime">Jump to local time<select id="time" disabled></select></label>
+    <button id="share" type="button" disabled aria-label="Copy comparison link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M10 8 14 4a4.25 4.25 0 0 1 6 6l-4 4M14 16l-4 4a4.25 4.25 0 0 1-6-6l4-4M9 15l6-6"/>
+      </svg>
+      Copy link
+    </button>
   </section>
   <p id="notice" role="status"></p>
-  <section id="comparison" aria-labelledby="compHeading">
-    <div class="sectionhead"><div><p class="kicker" id="archivePeriod">Television logs</p><h2 id="compHeading" aria-describedby="archivePeriod when">The local listings</h2></div><label class="picktime">Jump to local time<select id="time"></select></label></div>
-    <p id="when"></p><div class="grid" id="cards" aria-live="polite"></div>
+  <section id="comparison" aria-labelledby="compHeading" tabindex="-1">
+    <p class="kicker" id="archivePeriod">Television logs</p>
+    <h2 id="compHeading" aria-describedby="archivePeriod when">The local listings</h2>
+    <p id="when"></p>
+    <div class="grid" id="cards" aria-live="polite"></div>
   </section>
-  <section class="search" aria-labelledby="findHeading"><p class="kicker">Title index</p><h2 id="findHeading">Find a broadcast</h2><label id="searchLabel" for="query">Search titles across four stations</label><input id="query" type="search" autocomplete="off" placeholder="Try Still Standing or Password"><p id="matchCount" role="status"></p><div id="matches"></div><button id="more" hidden>Show more matches</button></section>
+  <section id="evening" aria-labelledby="eveningHeading" hidden>
+    <p class="kicker" id="guideDate"></p>
+    <h2 id="eveningHeading">Evening guide</h2>
+    <p>Select an hour to compare what was on at that moment in each city.</p>
+    <div class="guide-head"><span>Local time</span><span id="firstChannel"></span><span id="secondChannel"></span></div>
+    <div id="lineup"></div>
+  </section>
+  <section class="search" aria-labelledby="findHeading"><p class="kicker">Title index</p><h2 id="findHeading">Find a broadcast</h2><label id="searchLabel" for="query">Search titles across four stations</label><input id="query" type="search" autocomplete="off" placeholder="Try Still Standing or Password"><small class="private">Your search stays in this browser.</small><p id="matchCount" role="status"></p><div id="matches"></div><button id="more" hidden>Show more matches</button></section>
   <section aria-labelledby="scheduleHeading"><p class="kicker">Daily index</p><h2 id="scheduleHeading">Full station schedules</h2><div class="grid" id="schedules"></div></section>
   <section class="source" aria-labelledby="sourceHeading"><p class="kicker">From the archive</p><h2 id="sourceHeading">Read the log</h2><p id="coverage"></p><p>Each station chooses its reporting-day boundary. A time marked “next day” falls after midnight on the following calendar date. Comparisons use the clock in each city.</p><p>A program row (PGR), first segment (PFS) or paid program (PGI) opens a slot. SEG records continue a segmented program. Commercials and promotions inside a slot appear in its source rows.</p><p><a id="zipLink">Monthly CRTC ZIP</a> · <a href="https://crtc.gc.ca/eng/5000/tv14.htm">CRTC logging guide</a> · <a href="https://open.canada.ca/data/en/dataset/800106c1-0b08-401e-8be2-ac45d62e662e">Federal catalogue</a> · <a href="./data/archive.json">Coverage and file inventory</a></p></section>
+  <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>
 </main><footer><a href="https://coolcode.ca/">CoolCode</a><a href="https://github.com/jsdyer/aircheckdiary">Source on GitHub</a> <a href="https://coolcode.ca/report/?tool=aircheckdiary" referrerpolicy="no-referrer">Report an issue</a></footer>
 </body></html>

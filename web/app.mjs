@@ -38,10 +38,24 @@ function setUrl() {
   for (const [key, value] of Object.entries(state)) u.searchParams.set(key, value);
   history.replaceState({}, '', u);
 }
-function move(t) { state.t = t; setUrl(); draw(); }
+function move(t) {
+  state.t = t;
+  el('notice').textContent = '';
+  setUrl();
+  draw();
+}
+function jumpTo(id) {
+  const target = el(id);
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+}
 function option(select, value, label) {select.add(new Option(label, value));}
 function updateMenus() {
-  el('date').value = state.date;
+  const menu = el('date');
+  menu.value = state.date;
+  el('prevDay').disabled = menu.selectedIndex <= 0;
+  el('nextDay').disabled = menu.selectedIndex >= menu.length - 1;
   for (const key of ['a','b']) {
     const select = el(key);
     select.value = state[key];
@@ -99,13 +113,40 @@ function fullSchedule(station, day) {
   const box = node('div');
   box.append(node('p', 'Reporting day begins at ' + clock(day.boundary) + ' · ' + archive.stations[station].zone, 'timecode'));
   for (const slot of day.slots) {
-    const b = button('', 'listing', () => {move(slot.from); el('comparison').scrollIntoView({block:'start'});});
+    const b = button('', 'listing', () => {move(slot.from); jumpTo('comparison');});
     b.append(node('span', clock(slot.from), 'timecode'), node('b', fields(day.rows[slot.i][1]).title)); box.append(b);
   }
   if (day.outside.length) box.append(sourceRecords(day, day.outside, station, 'Rows outside program slots'));
   s.append(box); return s;
 }
+// Sample both clocks on the hour, including programs that started earlier.
+function eveningGuide() {
+  const stations = [state.a, state.b];
+  const channel = id => id + ' · ' + archive.stations[id].city;
+  el('guideDate').textContent = dateLabel(state.date);
+  el('firstChannel').textContent = channel(state.a);
+  el('secondChannel').textContent = channel(state.b);
+  const list = el('lineup');
+  list.replaceChildren();
+  for (let hour = 18; hour <= 23; hour++) {
+    const t = hour * 3600;
+    const row = button('', 'hour', () => {move(t); jumpTo('comparison');});
+    row.dataset.time = t;
+    row.append(node('span', clock(t)));
+    const titles = [dayA, dayB].map(day => {
+      const slot = day.slots[slotAt(day, t)];
+      return slot ? fields(day.rows[slot.i][1]).title : 'No matching slot';
+    });
+    for (const title of titles) row.append(node('b', title));
+    row.setAttribute('aria-label', [clock(t), ...titles.map((title, i) => stations[i] + ' · ' + title)].join(', '));
+    list.append(row);
+  }
+  el('evening').hidden = false;
+}
 function draw() {
+  for (const row of el('lineup').children) {
+    row.setAttribute('aria-pressed', String(Number(row.dataset.time) === state.t));
+  }
   const times = [...new Set([state.t, ...dayA.slots.map(x => x.from), ...dayB.slots.map(x => x.from)])].sort((a,b) => a-b);
   const select = el('time'); select.replaceChildren();
   for (const t of times) option(select, t, clock(t));
@@ -130,16 +171,23 @@ function search() {
     const b = button('', 'hit', async () => {
       const secondary = state.a === hit.station ? state.b : state.a;
       state = {...state, a:hit.station, b:secondary, date:hit.date, t:hit.t};
-      await load(); el('comparison').scrollIntoView({block:'start'});
+      await load(); jumpTo('comparison');
     });
     b.append(node('span', hit.station + ' · ' + dateLabel(hit.date) + ' · ' + clock(hit.t), 'timecode'),
       node('b', hit.title)); matches.append(b);
   }
   el('more').hidden = hits.length <= searchLimit;
 }
+function setUnavailable(unavailable) {
+  el('time').disabled = el('share').disabled = unavailable;
+  for (const id of ['cards','schedules','evening','matches','more','query']) {
+    el(id).inert = unavailable;
+  }
+}
 async function load() {
   const run = ++version, {date, a, b} = state;
   updateMenus(); setUrl();
+  setUnavailable(true);
   el('notice').textContent = 'Opening station logs…';
   const month = date.slice(0,7);
   try {
@@ -154,13 +202,20 @@ async function load() {
       number(m.count) + ' program starts and ' + number(m.rows) + ' source rows.';
     el('searchLabel').textContent = 'Search all four stations for ' + new Date(date + 'T12:00:00Z').toLocaleDateString('en-CA',
       {month:'long',year:'numeric',timeZone:'UTC'});
-    el('notice').textContent = ''; draw(); search();
+    el('notice').textContent = '';
+    eveningGuide(); draw(); search();
+    setUnavailable(false);
   } catch (error) {
     if (run !== version) return;
     document.title = 'Halifax and Vancouver Television Logs · CoolCode';
     el('archivePeriod').textContent = 'Television logs';
     el('compHeading').textContent = 'Comparison unavailable';
     el('when').textContent = '';
+    el('time').replaceChildren();
+    el('evening').hidden = true;
+    el('zipLink').removeAttribute('href');
+    el('coverage').textContent = el('matchCount').textContent = '';
+    el('more').hidden = true;
     el('cards').replaceChildren(); el('schedules').replaceChildren(); el('matches').replaceChildren();
     el('notice').textContent = error.message + '. Reload to try again.';
   }
@@ -178,13 +233,36 @@ async function init() {
   for (const day of dates) option(el('date'), day, dateLabel(day));
   for (const key of ['a','b']) for (const station of stations) option(el(key), station, station + ' · ' + archive.stations[station].city);
   for (const key of ['date','a','b']) el(key).onchange = () => {state[key] = el(key).value; load();};
+  for (const [id, step] of [['prevDay',-1], ['nextDay',1]]) {
+    el(id).onclick = () => {
+      const next = dates[el('date').selectedIndex + step];
+      if (!next) return;
+      state.date = next;
+      load();
+    };
+  }
+  // A jump within this comparison shouldn't add an obsolete filter state to history.
+  for (const link of document.querySelectorAll('.mast nav a')) {
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      jumpTo(link.hash.slice(1));
+    };
+  }
+  el('swap').disabled = false;
+  el('swap').onclick = () => {
+    [state.a, state.b] = [state.b, state.a];
+    load();
+  };
   el('time').onchange = () => move(Number(el('time').value));
   el('query').oninput = () => {searchLimit = 20; search();};
   el('more').onclick = () => {searchLimit += 20; search();};
   el('share').onclick = async () => {
-    try {await navigator.clipboard.writeText(location.href); el('notice').textContent = 'Comparison link copied.';}
+    const link = new URL(location.href);
+    if (['#evening','#findHeading','#scheduleHeading'].includes(link.hash)) link.hash = '';
+    try {await navigator.clipboard.writeText(link.href); el('notice').textContent = 'Comparison link copied.';}
     catch {el('notice').replaceChildren(document.createTextNode('Copy this comparison address '));
-      const u = node('input'); u.readOnly = true; u.value = location.href; u.setAttribute('aria-label','Comparison link');
+      const u = node('input'); u.readOnly = true; u.value = link.href; u.setAttribute('aria-label','Comparison link');
       el('notice').append(u); u.select();}
   };
   await load();

@@ -1,5 +1,6 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -23,6 +24,11 @@ def main():
                 errors=[]
                 page.on('pageerror',lambda exc: errors.append(str(exc)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/aircheckdiary/')
+                # Defaults track the latest edition. Keep known broadcasts tied to their date.
+                archive = json.loads((ROOT/'dist/data/archive.json').read_text())
+                expect(page.locator('#date')).to_have_value(archive['editions'][-1]['first'])
+                expect(page.locator('#lineup .hour')).to_have_count(6)
+                page.locator('#date').select_option('2026-09-01')
                 titles = page.locator('.slot h3')
                 expect(titles).to_have_text(['Password','Jeopardy! Masters'])
                 expect(page).to_have_title('CJCH vs CIVT · 2026-09-01 · Local TV logs · CoolCode')
@@ -50,6 +56,48 @@ def main():
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.screenshot(path=ROOT/'browser-checks/mobile.png')
+
+                page.goto(link.split('?')[0]+'?a=CJCH&b=CIVT&date=2026-09-01&t=72000')
+                expect(page.locator('#prevDay')).to_be_disabled()
+                expect(page.locator('.hour[aria-pressed=true] b')).to_have_text(['Password','Jeopardy! Masters'])
+                before_nav = page.url
+                page.locator('a[href="#evening"]').click()
+                expect(page.locator('#evening')).to_be_focused()
+                assert page.url == before_nav
+                ten = page.locator('.hour[data-time="79200"]')
+                expect(ten.locator('b')).to_have_text(['Jeopardy! Masters','Password'])
+                ten.click()
+                expect(page.locator('#comparison')).to_be_focused()
+                expect(ten).to_have_attribute('aria-pressed','true')
+                expect(page.locator('#time')).to_have_value('79200')
+                expect(titles).to_have_text(['Jeopardy! Masters','Password'])
+                page.locator('#swap').click()
+                expect(titles).to_have_text(['Password','Jeopardy! Masters'])
+                expect(ten.locator('b')).to_have_text(['Password','Jeopardy! Masters'])
+                assert 't=79200' in page.url and 'a=CIVT' in page.url and 'b=CJCH' in page.url
+                page.reload()
+                expect(titles).to_have_text(['Password','Jeopardy! Masters'])
+                expect(ten).to_have_attribute('aria-pressed','true')
+                page.locator('#nextDay').click()
+                expect(page.locator('#date')).to_have_value('2026-09-02')
+                expect(page.locator('#guideDate')).to_contain_text('Sep 2, 2026')
+                page.locator('#prevDay').click()
+                expect(titles).to_have_text(['Password','Jeopardy! Masters'])
+                expect(page.locator('#date')).to_have_value('2026-09-01')
+                expect(page.locator('#prevDay')).to_be_disabled()
+                if len(archive['editions']) > 1:
+                    previous, current = archive['editions'][:2]
+                    page.locator('#date').select_option(previous['last'])
+                    expect(page.locator('#time')).to_be_enabled()
+                    page.locator('#nextDay').click()
+                    expect(page.locator('#date')).to_have_value(current['first'])
+                    expect(page.locator('#zipLink')).to_have_attribute('href', current['url'])
+                    expect(page.locator('#time')).to_have_value('79200')
+                page.locator('#date').select_option(archive['last'])
+                expect(page.locator('#nextDay')).to_be_disabled()
+                expect(page.locator('#time')).to_be_enabled()
+                expect(page.locator('#time')).to_have_value('79200')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors, errors
                 browser.close()
         finally:

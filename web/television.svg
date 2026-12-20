@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 228" fill="none">
+  <defs>
+    <pattern id="raster" width="2" height="3" patternUnits="userSpaceOnUse">
+      <path stroke="#211c23" opacity=".22" d="M0 0h2"/>
+    </pattern>
+    <pattern id="speaker" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="#322423" stroke-width="3" d="M0 0h6"/>
+    </pattern>
+    <clipPath id="glass">
+      <path d="M108 83Q116 76 189 76T270 83Q277 90 277 132T270 180Q262 188 189 188T108 180Q101 174 101 132T108 83"/>
+    </clipPath>
+    <g id="dial">
+      <circle r="18" fill="#312626"/>
+      <circle r="13" fill="#f3dfb7" stroke="#b38a61" stroke-width="3"/>
+      <path d="M-9 0H9" stroke="#312626" stroke-width="5" stroke-linecap="round"/>
+      <circle r="16" stroke="#fff2ca" stroke-width="1.5" stroke-dasharray="1 4"/>
+    </g>
+    <path id="spark" d="M0 -16Q1 -1 12 0Q1 1 0 16Q-1 1 -12 0Q-1 -1 0 -16Z"/>
+  </defs>
+  <g stroke-width="11" stroke-linecap="round">
+    <path stroke="#b43423" d="M30 154Q51 154 86 119T159 84H339Q364 84 396 52"/>
+    <path stroke="#ef7325" d="M30 168Q57 168 96 129T159 98H339Q370 98 406 62"/>
+    <path stroke="#f5b731" d="M30 182Q63 182 106 139T159 112H339Q376 112 416 72"/>
+    <path stroke="#19726e" d="M30 196Q69 196 116 149T159 126H339Q382 126 426 82"/>
+  </g>
+  <use href="#spark" transform="translate(51 98)" fill="#19726e"/>
+  <use href="#spark" transform="translate(29 77) scale(.62)" fill="#e97026"/>
+  <use href="#spark" transform="translate(386 175)" fill="#b43423"/>
+  <use href="#spark" transform="translate(409 156) scale(.57)" fill="#edac27"/>
+  <ellipse cx="216" cy="217" rx="149" ry="6" fill="#312626" opacity=".13"/>
+  <g stroke="#312626" stroke-linejoin="round">
+    <path d="M149 9L208 55L270 16" stroke-width="4"/>
+    <g fill="#312626">
+      <circle cx="149" cy="9" r="4.5"/><circle cx="270" cy="16" r="4.5"/>
+      <path d="M184 55a24 12 0 0 1 48 0M97 199l5 18h23l10-18m199 0-5 18h-23l-10-18"/>
+    </g>
+    <rect x="76" y="53" width="277" height="153" rx="15" fill="#804029" stroke-width="5"/>
+    <rect x="76" y="53" width="270" height="151" rx="14" fill="#d66e32" stroke-width="4"/>
+    <rect x="85" y="62" width="251" height="134" rx="8" fill="#edcc91" stroke-width="4"/>
+    <path d="M292 63v132" stroke-width="4"/>
+    <rect x="299" y="147" width="30" height="38" rx="3" fill="url(#speaker)" stroke-width="1.5"/>
+    <path d="M103 77Q111 70 189 70T275 77Q283 85 283 132T275 185Q267 193 189 193T103 185Q95 178 95 132T103 77" fill="#312626"/>
+  </g>
+  <use href="#dial" transform="translate(314 86) rotate(-54)"/>
+  <use href="#dial" transform="translate(314 126) rotate(27) scale(.84)"/>
+  <g clip-path="url(#glass)">
+    <path fill="#fff1cb" d="M100 75h26v83h-26z"/>
+    <path fill="#f9c733" d="M125 75h26v83h-26z"/>
+    <path fill="#5bc6bd" d="M151 75h25v83h-25z"/>
+    <path fill="#73a65a" d="M176 75h26v83h-26z"/>
+    <path fill="#d67e9e" d="M202 75h25v83h-25z"/>
+    <path fill="#d44631" d="M227 75h26v83h-26z"/>
+    <path fill="#406895" d="M253 75h25v83h-25z"/>
+    <path fill="#406895" d="M100 158h25v10h-25z"/>
+    <path fill="#d67e9e" d="M151 158h25v10h-25z"/>
+    <path fill="#5bc6bd" d="M202 158h25v10h-25z"/>
+    <path fill="#f8e8c3" d="M253 158h25v10h-25z"/>
+    <path fill="#204653" d="M100 168h33v21h-33z"/>
+    <path fill="#fff0cb" d="M133 168h32v21h-32z"/>
+    <path fill="#574764" d="M165 168h32v21h-32z"/>
+    <path fill="#554645" d="M224 168h10v21h-10z"/>
+    <path fill="#463736" d="M245 168h10v21h-10z"/>
+    <path fill="#fff9db" opacity=".2" d="M155 75h56l-105 116H50zm72 0h12L134 191h-12z"/>
+    <path fill="url(#raster)" d="M100 75h178v115H100z"/>
+  </g>
+</svg>

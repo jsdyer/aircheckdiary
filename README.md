@@ -9,6 +9,8 @@ The official catalogue is checked separately from the retained archive date; an 
 
 ## Try a comparison
 
+The page opens at 8 p.m. on the first date of the latest archived month. Use the arrows beside the date to move through available reporting days, including across months. Swap the two stations without losing the date or local time. The evening guide shows the programs covering each hour from 6 through 11 p.m. Select any row to see both programs, their actual start and end times and the source records. The time menu also includes program starts outside those hours.
+
 | Local clock on September 1 | Halifax | Vancouver |
 | --- | --- | --- |
 | [8 p.m. on CTV](https://coolcode.ca/aircheckdiary/?a=CJCH&b=CIVT&date=2026-09-01&t=72000) | Password | Jeopardy! Masters |
@@ -18,7 +20,9 @@ The official catalogue is checked separately from the retained archive date; an 
 
 The before and after buttons select the neighbouring program and update both cards. The title search covers all four stations for the selected month, including distinct segment titles. Select an airing to open the parent program. Open the full schedules to jump to any logged start or copy the comparison link to share the stations, date and time. Search terms stay in the browser. The site fetches public day files and the title index from its own host.
 
-## What the edition covers
+## What the archive covers
+
+Each edition covers a month. The source panel and search follow the selected date. The [archive inventory](https://coolcode.ca/aircheckdiary/data/archive.json) lists available dates and source files for every month. For the original examples above, select September 1, 2026.
 
 The September 2026 CRTC archive contained 221 log files and 74,225,335 bytes. The four selected stations filed 128,048 nonblank records across 120 station-days. They include 5,749 program starts. The original reporting dates run from September 1 through September 30. The archive was retrieved November 19, 2026.
 
