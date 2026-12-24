@@ -6,6 +6,7 @@
   <title>Halifax and Vancouver Television Logs · CoolCode</title>
   <link rel="stylesheet" href="./style.css?v=guide"><script type="module" src="./app.mjs?v=guide"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="icon" type="image/svg+xml" href="./television.svg">
 <link rel="canonical" href="https://coolcode.ca/aircheckdiary/">
 </head>
 <body>
@@ -17,7 +18,7 @@
   <header class="cover">
     <p class="kicker">Canadian television logs</p>
     <h1>Aircheck <em>Diary</em></h1>
-    <p class="intro">What was on in Halifax and Vancouver at the same local hour?</p>
+    <p class="intro">What was on in Halifax and Vancouver at the same local hour?<br><a href="./across-the-dial/">Search all reporting codes →</a></p>
     <img class="television" src="./television.svg" width="430" height="228" alt="">
   </header>
   <section aria-label="Choose a comparison" class="controls">
@@ -54,7 +55,7 @@
     <div class="guide-head"><span>Local time</span><span id="firstChannel"></span><span id="secondChannel"></span></div>
     <div id="lineup"></div>
   </section>
-  <section class="search" aria-labelledby="findHeading"><p class="kicker">Title index</p><h2 id="findHeading">Find a broadcast</h2><label id="searchLabel" for="query">Search titles across four stations</label><input id="query" type="search" autocomplete="off" placeholder="Try Still Standing or Password"><small class="private">Your search stays in this browser.</small><p id="matchCount" role="status"></p><div id="matches"></div><button id="more" hidden>Show more matches</button></section>
+  <section class="search" aria-labelledby="findHeading"><p class="kicker">Title index</p><h2 id="findHeading">Find a broadcast</h2><p><a href="./across-the-dial/">Across the Dial · Follow a title nationwide</a></p><label id="searchLabel" for="query">Search titles across four stations</label><input id="query" type="search" autocomplete="off" placeholder="Try Still Standing or Password"><small class="private">Your search stays in this browser.</small><p id="matchCount" role="status"></p><div id="matches"></div><button id="more" hidden>Show more matches</button></section>
   <section aria-labelledby="scheduleHeading"><p class="kicker">Daily index</p><h2 id="scheduleHeading">Full station schedules</h2><div class="grid" id="schedules"></div></section>
   <section class="source" aria-labelledby="sourceHeading"><p class="kicker">From the archive</p><h2 id="sourceHeading">Read the log</h2><p id="coverage"></p><p>Each station chooses its reporting-day boundary. A time marked “next day” falls after midnight on the following calendar date. Comparisons use the clock in each city.</p><p>A program row (PGR), first segment (PFS) or paid program (PGI) opens a slot. SEG records continue a segmented program. Commercials and promotions inside a slot appear in its source rows.</p><p><a id="zipLink">Monthly CRTC ZIP</a> · <a href="https://crtc.gc.ca/eng/5000/tv14.htm">CRTC logging guide</a> · <a href="https://open.canada.ca/data/en/dataset/800106c1-0b08-401e-8be2-ac45d62e662e">Federal catalogue</a> · <a href="./data/archive.json">Coverage and file inventory</a></p></section>
   <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>

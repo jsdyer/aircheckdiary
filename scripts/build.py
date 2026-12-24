@@ -2,6 +2,7 @@ from pathlib import Path
 import shutil
 import tempfile
 from logs import ROOT, STATIONS, build_month, packed
+import national
 
 
 def main():
@@ -12,6 +13,7 @@ def main():
         editions = [build_month(folder, data) for folder in sorted((ROOT / "snapshots").glob("????-??"))]
         if not editions:
             raise ValueError("No archived months")
+        national.publish(sorted((ROOT / "snapshots").glob("????-??")), data)
         latest = editions[-1]
         summary = {"first": editions[0]["first"], "last": latest["last"],
                    "retrieved": max(m["retrieved"] for m in editions),

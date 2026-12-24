@@ -11,6 +11,7 @@ import tempfile
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 from logs import ROOT, STATIONS, station_days
+import national
 
 ARCHIVES = ROOT / "snapshots"
 CATALOGUE = "https://open.canada.ca/data/api/action/package_show?id=800106c1-0b08-401e-8be2-ac45d62e662e"
@@ -101,6 +102,7 @@ def main():
                 station_days(raw, station, month)
                 (ready / f"{station}.xz").write_bytes(lzma.compress(raw, preset=6))
                 meta["files"][station] = matches[0]
+        national.index(archive, month, meta["retrieved"], ready / "national")
         (ready / "archive.json").write_text(json.dumps(meta, indent=2) + "\n")
         target = ARCHIVES / month
         # Existing data are replaced only after the complete candidate validates.

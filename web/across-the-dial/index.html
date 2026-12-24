@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Find a TV title across Canadian broadcast logs · Aircheck Diary</title>
+<meta name="description" content="Type a title and tune into its month. Which reporting codes carried it most often?">
+<link rel="canonical" href="https://coolcode.ca/aircheckdiary/across-the-dial/">
+<link rel="icon" type="image/svg+xml" href="../television.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="aircheckdiary">
+<header><a href="../">← Aircheck Diary</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
+<main>
+<div class="eyebrow">CRTC television logs · <span id="edition">2026-10</span></div>
+<h1>Across the Dial</h1>
+<p class="lead">Type a title and tune into its month. Which reporting codes carried it most often?</p>
+<small data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
+<noscript>Turn on JavaScript to use the controls. The source files are linked below.</noscript>
+<p id="error" role="alert"></p>
+<div class="controls">
+<label>Broadcast month<select id="month"></select></label>
+<label class="stretch">Find a program<input id="query" type="search" placeholder="Try Hudson and Rex" autocomplete="off"></label>
+</div>
+<div id="choices" class="flex"><button>The Littlest Hobo</button><button>Hudson and Rex</button><button>CBC Kids</button></div>
+<p id="count" role="status"></p>
+<div id="matches" class="flex"></div>
+<button hidden id="more">More titles</button>
+<section id="scope" hidden>
+<div class="tube"><h2 id="name"></h2><p id="stats"></p>
+<div class="controls"><label>Reporting code<select id="code"></select></label>
+<label>Reporting day<select id="day"></select></label>
+<button id="reset">All dates &amp; codes</button></div>
+<p id="legend"></p><div id="graph"></div>
+<small>Daily starts · Pick a bar to see that day. Times use each station’s filed clock.</small></div>
+<h2 id="selected" aria-live="polite"></h2>
+<div id="stops"></div>
+<button id="next">Show more entries</button>
+</section>
+<section class="notes"><h2>Read the original</h2>
+<p id="evidence"></p>
+<p>Search uses PGR program lines only. The <a href="../#findHeading">four-station view</a> also covers segmented and paid programs. Open any start for its original text. Each trimmed title counts once per reporting code, date and start time. Feeds may overlap and a broadcast day can run past midnight. Entries tell us nothing about audience size.</p>
+<p>Type locally. The link remembers the selected title and filters. The browser requests a monthly index and a file shared by a group of titles.</p>
+<a href="https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/Data%20Dictionary%20STAR2.xlsx">STAR2 dictionary</a> ·
+<a href="https://open.canada.ca/data/en/dataset/800106c1-0b08-401e-8be2-ac45d62e662e">CRTC television logs</a> · <a id="download" href="https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/2026/2026-10.zip">Original file</a> · <a href="https://github.com/jsdyer/aircheckdiary#readme">Method &amp; source code</a>
+</section>
+</main>
+<footer><a href="../">← Compare local schedules</a><span>By Jeffrey Dyer · <a href="https://coolcode.ca/report/?tool=aircheckdiary">Report an issue</a></span></footer>
+</body></html>

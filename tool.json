@@ -1,7 +1,7 @@
 {
   "id": "aircheckdiary",
   "title": "Aircheck Diary",
-  "description": "Compare what Halifax and Vancouver TV stations logged at the same local hour, find a favourite title and open its original broadcast records.",
+  "description": "Find reruns across Canadian TV reporting codes, compare Halifax and Vancouver stations and read the original broadcast logs.",
   "category": "media",
   "tags": [
     "television",
@@ -10,7 +10,10 @@
     "Halifax",
     "Vancouver",
     "CBC",
-    "CTV"
+    "CTV",
+    "The Littlest Hobo",
+    "TV reruns",
+    "STAR2"
   ],
   "icon": "tv-minimal",
   "url": "/aircheckdiary/",
@@ -19,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CRTC television logs cover two Halifax and two Vancouver stations, starting with all 30 reporting dates in September 2026.",
+    "detail": "CRTC television logs support local schedule comparisons and a national index of PGR program entries from September 2026.",
     "cadence": "Monthly",
     "probes": [
       {

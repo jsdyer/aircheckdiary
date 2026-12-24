@@ -14,3 +14,9 @@ test('title index searches exact source spellings accent-insensitively', () => {
   assert.equal(titleHits({'Épisode spécial':[['CBHT','2026-09-10',72000]]},'episode')[0].station,'CBHT');
   assert.equal(titleHits({},'x').length,0);
 });
+
+import {byDay, findTitles} from '../web/across-the-dial/model.mjs';
+test('daily bars honour filters and distinguish case variants',()=>{
+  assert.deepEqual(byDay([['A','261002'],['B','261002'],['B','261001']], 'B',3),[1,1,0]);
+  assert.equal(findTitles([['MÉTÉO'],['Météo'],['Sports']], 'meteo').length,2);
+});

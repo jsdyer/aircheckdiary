@@ -5,7 +5,16 @@ Compare Canadian television schedules on the local station clock, search a full 
 <!-- coolcode:guide -->
 The heading identifies the television log month and both call signs. Times follow each station’s local clock. Compare September 1, 2026 at 8 p.m. Halifax’s CJCH logged Password while Vancouver’s CIVT logged Jeopardy! Masters. At 10 p.m. the titles trade places. Open a program’s source rows to see the commercial spots and segments filed inside its slot.
 The official catalogue is checked separately from the retained archive date; an unpublished next month is reported as awaiting publication.
+In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. Select ASN and pick any day to inspect the filed line. A shared feed can appear on many codes.
 <!-- /coolcode:guide -->
+
+## Across the Dial
+
+[National title search](https://coolcode.ca/aircheckdiary/across-the-dial/) uses all 218 log files in the [October 2026 CRTC ZIP](https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/2026/2026-10.zip). Of 5,343,856 rows, 309,821 PGR records yield 309,766 distinct title starts. The key is the trimmed, case-sensitive title (columns 37–86), reporting code (7–12), date (13–18) and start (19–24). Search ignores accents and case. Duplicates keep all original lines, including the source file and one-based line number. Counts describe filings only. Segmented shows and paid-program codes are outside this index.
+
+The September national capture retrieved December 24 contains 277 logs. The earlier four-station snapshot remains intact, with a different ZIP digest and 221 logs at retrieval. The distinct snapshots have their own manifest, retrieval date and digest. CRTC can revise its downloads.
+
+The existing monthly job indexes new months alongside the local edition. Read UTF-16 with BOM, UTF-8 or Windows-1252 and retain compact gzip files by title under snapshots/YYYY-MM/national. For an isolated review run `python scripts/national.py 2026-10 /path/to/2026-10.zip /tmp/review-national` with a fresh output folder. Compare manifests before considering a replacement. Rebuild and run `python tests/check_expansion.py` after the regular browser check. Keep older captures. Search input stays local. A selected title changes the URL fragment and fetches one same-site shard.
 
 ## Try a comparison
 
