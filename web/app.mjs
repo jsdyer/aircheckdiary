@@ -1,3 +1,4 @@
+import {pause, renderReplay} from './replay.mjs';
 import {clock, fields, slotAt, titleHits} from './model.mjs';
 const el = id => document.getElementById(id);
 const node = (tag, text, cls) => {
@@ -35,10 +36,12 @@ async function data(path) {
 function currentEdition() { return archive.editions.find(m => m.month === state.date.slice(0, 7)); }
 function setUrl() {
   const u = new URL(location.href);
+  for (const key of ['view','quiz','second']) u.searchParams.delete(key);
   for (const [key, value] of Object.entries(state)) u.searchParams.set(key, value);
   history.replaceState({}, '', u);
 }
 function move(t) {
+  delete state.second;
   state.t = t;
   el('notice').textContent = '';
   setUrl();
@@ -62,7 +65,7 @@ function updateMenus() {
     for (const o of select.options) o.disabled = o.value === state[key === 'a' ? 'b' : 'a'];
   }
 }
-function sourceRecords(day, indices, station, label) {
+function sourceRecords(day, indices, station, label, expand = false) {
   const box = node('details', null, 'detail');
   box.append(node('summary', label + ' (' + number(indices.length) + ')'));
   const list = node('div', null, 'rowlist');
@@ -74,9 +77,10 @@ function sourceRecords(day, indices, station, label) {
       const [lineNo, raw] = day.rows[i];
       const f = fields(raw);
       const record = node('details', null, 'rawrow');
-      const stamp = f.start.slice(0,2) + ':' + f.start.slice(2,4) + ':' + f.start.slice(4);
-      record.append(node('summary', '#' + lineNo + ' · ' + stamp + ' · ' + f.type + ' · ' + f.title),
+      const stamp = t => t.slice(0,2) + ':' + t.slice(2,4) + ':' + t.slice(4);
+      record.append(node('summary', '#' + lineNo + ' · ' + stamp(f.start) + ' · ' + f.type + ' · ' + f.title + ' · ' + stamp(f.duration)),
         node('p', (typeNames[f.type] || 'Source record') + (f.episode ? ' · ' + f.episode : '')), node('pre', raw));
+      record.open = expand;
       list.append(record);
     }
   });
@@ -143,7 +147,24 @@ function eveningGuide() {
   }
   el('evening').hidden = false;
 }
-function draw() {
+function draw(pick) {
+  pause();
+  const ads = state.view === 'ads';
+  document.body.classList.toggle('playing', ads);
+  el('onAir').hidden = !ads;
+  el('playChallenge').hidden = ads;
+  el('tryHour').textContent = ads
+    ? 'Back to ' + state.a + ' vs ' + state.b + ' at ' + clock(state.t) + ' ↑'
+    : 'Compare commercial time for this hour →';
+  if (ads) renderReplay({state, dayA, dayB, stations:archive.stations, label:dateLabel(state.date),
+    node, sourceRecords, pick, offset:state.second || 0,
+    reveal(choice) {
+      delete state.quiz;
+      setUrl();
+      draw(choice);
+      jumpTo('verdict');
+    }
+  });
   for (const row of el('lineup').children) {
     row.setAttribute('aria-pressed', String(Number(row.dataset.time) === state.t));
   }
@@ -170,7 +191,7 @@ function search() {
   for (const hit of hits.slice(0,searchLimit)) {
     const b = button('', 'hit', async () => {
       const secondary = state.a === hit.station ? state.b : state.a;
-      state = {...state, a:hit.station, b:secondary, date:hit.date, t:hit.t};
+      state = {a:hit.station, b:secondary, date:hit.date, t:hit.t};
       await load(); jumpTo('comparison');
     });
     b.append(node('span', hit.station + ' · ' + dateLabel(hit.date) + ' · ' + clock(hit.t), 'timecode'),
@@ -179,8 +200,10 @@ function search() {
   el('more').hidden = hits.length <= searchLimit;
 }
 function setUnavailable(unavailable) {
+  if (unavailable) pause();
+  el('tryHour').disabled = unavailable;
   el('time').disabled = el('share').disabled = unavailable;
-  for (const id of ['cards','schedules','evening','matches','more','query']) {
+  for (const id of ['onAir','cards','schedules','evening','matches','more','query']) {
     el(id).inert = unavailable;
   }
 }
@@ -213,6 +236,9 @@ async function load() {
     el('when').textContent = '';
     el('time').replaceChildren();
     el('evening').hidden = true;
+    el('onAir').hidden = true;
+    el('playChallenge').hidden = false;
+    document.body.classList.remove('playing');
     el('zipLink').removeAttribute('href');
     el('coverage').textContent = el('matchCount').textContent = '';
     el('more').hidden = true;
@@ -230,15 +256,24 @@ async function init() {
   const t = p.has('t') ? Number(p.get('t')) : 72000;
   state = {a,b,date:dates.includes(p.get('date')) ? p.get('date') : archive.editions.at(-1).first,
     t:Number.isInteger(t) && t >= 0 && t < 172800 ? t : 72000};
+  if (p.get('view') === 'ads') {
+    state.view = 'ads';
+    if (p.get('quiz') === '1') state.quiz = '1';
+    else if (p.has('second') && /^\d{1,4}$/.test(p.get('second'))) state.second = Math.min(3599,Number(p.get('second')));
+  }
   for (const day of dates) option(el('date'), day, dateLabel(day));
   for (const key of ['a','b']) for (const station of stations) option(el(key), station, station + ' · ' + archive.stations[station].city);
-  for (const key of ['date','a','b']) el(key).onchange = () => {state[key] = el(key).value; load();};
+  function retune() {
+    delete state.second;
+    return load();
+  }
+  for (const key of ['date','a','b']) el(key).onchange = () => {state[key] = el(key).value; retune();};
   for (const [id, step] of [['prevDay',-1], ['nextDay',1]]) {
     el(id).onclick = () => {
       const next = dates[el('date').selectedIndex + step];
       if (!next) return;
       state.date = next;
-      load();
+      retune();
     };
   }
   // A jump within this comparison shouldn't add an obsolete filter state to history.
@@ -252,19 +287,46 @@ async function init() {
   el('swap').disabled = false;
   el('swap').onclick = () => {
     [state.a, state.b] = [state.b, state.a];
-    load();
+    retune();
   };
   el('time').onchange = () => move(Number(el('time').value));
+  el('tryHour').onclick = () => {
+    state.view = 'ads';
+    setUrl(); draw(); jumpTo('gameTitle');
+  };
+  el('custom').onclick = () => {pause(); jumpTo('controls');};
+  el('exit').onclick = () => {
+    delete state.view; delete state.quiz; delete state.second;
+    setUrl(); draw(); jumpTo('comparison');
+  };
+  el('again').onclick = async () => {
+    const otherDays = dates.filter(d => d !== state.date);
+    state.date = otherDays[Math.floor(Math.random()*otherDays.length)] || state.date;
+    state.t = (18 + Math.floor(Math.random()*6))*3600;
+    state.quiz = '1';
+    await retune();
+    if (!el('onAir').hidden && !el('onAir').inert) jumpTo('gameTitle');
+  };
   el('query').oninput = () => {searchLimit = 20; search();};
   el('more').onclick = () => {searchLimit += 20; search();};
-  el('share').onclick = async () => {
+  async function copy(kind, status) {
     const link = new URL(location.href);
-    if (['#evening','#findHeading','#scheduleHeading'].includes(link.hash)) link.hash = '';
-    try {await navigator.clipboard.writeText(link.href); el('notice').textContent = 'Comparison link copied.';}
-    catch {el('notice').replaceChildren(document.createTextNode('Copy this comparison address '));
-      const u = node('input'); u.readOnly = true; u.value = link.href; u.setAttribute('aria-label','Comparison link');
-      el('notice').append(u); u.select();}
-  };
+    link.hash = '';
+    if (kind === 'Challenge') {
+      link.searchParams.set('quiz','1');
+      link.searchParams.delete('second');
+    } else if (state.view === 'ads' && !state.quiz && !el('result').hidden) {
+      pause();
+      link.searchParams.set('second',el('scrub').value);
+    }
+    try {await navigator.clipboard.writeText(link.href); status.textContent = kind + ' link copied.';}
+    catch {status.replaceChildren(document.createTextNode('Copy this address '));
+      const u = node('input'); u.readOnly = true; u.value = link.href; u.setAttribute('aria-label',kind + ' link');
+      status.append(u); u.select();}
+  }
+  el('share').onclick = () => copy('Comparison',el('notice'));
+  el('challengeLink').onclick = () => copy('Challenge',el('copied'));
+  el('resultLink').onclick = () => copy('Result',el('copied'));
   await load();
 }
 init().catch(error => {el('notice').textContent = 'Archive could not open. ' + error.message;});

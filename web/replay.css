@@ -1,0 +1,149 @@
+/* A station identification card, using the three colours on the cover TV. */
+#playChallenge:not([hidden]) {
+  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
+  background:var(--green);color:var(--white);text-decoration:none;
+  border-radius:10px;padding:14px 21px;margin-bottom:14px;
+}
+#playChallenge span:first-child,.tuning b {
+  display:flex;gap:10px;align-items:center;color:var(--gold);text-transform:uppercase;
+  font:700 .82rem var(--mono);letter-spacing:.08em;
+}
+#playChallenge span:first-child::before,.tuning b::before {
+  content:'';width:32px;height:17px;transform:skewX(-17deg);
+  background:linear-gradient(90deg,#80d4ba 25%,#ffc54c 25% 50%,#ff8065 50% 75%,#cbb7ff 75%);
+}
+#playChallenge b {flex:1;font:700 clamp(1.35rem,2.4vw,1.92rem)/1.1 var(--display);letter-spacing:-.025em}
+#playChallenge span:last-child {font-size:.95rem;font-weight:bold}
+#playChallenge:hover span:last-child {text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
+#tryHour {margin-top:.5rem;min-height:44px}
+.playing .cover {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.playing .cover a {display:none}
+.playing main>section#onAir {margin:18px 0 24px}
+.screen {
+  color:#fff7dd;border:5px solid #392d28;border-radius:23px;
+  background:linear-gradient(115deg,#102e31,#193d3c 70%,#143031);
+  box-shadow:inset 0 0 0 2px #58716b,0 5px #917359;
+  padding:clamp(17px,2.8vw,32px);overflow-wrap:anywhere;
+}
+.screen p {margin:10px 0}
+.tuning,.bandHead,.bill>div>div,.ticks,.key,.gameMenu {
+  display:flex;gap:8px 14px;align-items:center;justify-content:space-between;
+}
+.tuning {flex-wrap:wrap;font:700 .93rem var(--mono);border-bottom:1px solid #69938b;padding-bottom:13px;margin-bottom:18px}
+.screen h2 {font-size:clamp(2rem,4.3vw,3.15rem);max-width:100%;margin-bottom:12px}
+#guess>p {font-size:clamp(1rem,1.8vw,1.18rem)}
+#stations,#onNow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.puzzle {border:1px solid #639189;background:#092826;border-radius:12px;padding:16px;margin-block:8px}
+.puzzle>b,.bandHead b {color:#9eecd9}
+.puzzle p {font:700 1.65rem/1.08 var(--display)}
+.puzzle strong,.bandHead strong {color:var(--gold);font:bold 1.25rem var(--mono)}
+.tickets {display:flex;flex-wrap:wrap;gap:4px 1%;margin-top:12px}
+.tickets i {width:3.5%;height:18px;background:#ff8669;border-radius:2px}
+.tickets i:nth-child(5n) {margin-right:3%}
+.tickets i:nth-child(20n) {margin-right:0}
+#answers {display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.screen button {min-height:44px;background:var(--paper);border:none;color:var(--ink);padding:10px}
+.screen button:hover:enabled,.screen #play {background:var(--gold)}
+.screen :focus-visible {outline-color:#ff9775}
+.screen #play:hover {background:#ffde93}
+.screen :disabled {opacity:.5}
+#verdict {font-size:clamp(1.08rem,2vw,1.38rem);color:var(--gold);font-weight:bold}
+.stationBand {margin-top:22px}
+.bandHead {margin-bottom:7px}
+.bandHead b {font-size:1.02rem;min-width:13.25em}
+.bandHead span {flex:1;font-size:1.05rem;overflow-wrap:anywhere;min-width:0}
+.bandHead strong {white-space:nowrap}
+.track {border-radius:5px;position:relative;height:45px;cursor:crosshair}
+.track span {position:absolute;inset-block:0;background:var(--fill);box-shadow:inset .75px 0 #15333288}
+.track span:first-child {border-radius:4px 0 0 4px}
+.track span:last-of-type {border-radius:0 4px 4px 0}
+.track i {position:absolute;top:-3px;bottom:-3px;width:2px;transform:translateX(-50%);background:#101c21;outline:1px solid white;pointer-events:none}
+.track i::before {content:'';position:absolute;border:5px solid transparent;border-top:7px solid white;left:-4px}
+.show {--fill:#75cbb5}
+.ad {--fill:#ff8161}
+.promo {--fill:#ffd052}
+.other {--fill:#cdbaff}
+.gap {--fill:repeating-linear-gradient(135deg,#455f62 0 4px,#193d3c 4px 6px)}
+.track {background:var(--fill)}
+.ticks {color:#bee3d8;font:.82rem var(--mono);margin-top:5px;position:relative}
+.ticks span:nth-child(2),.ticks span:nth-child(3),.ticks span:nth-child(4) {position:absolute;left:25%;transform:translateX(-50%)}
+.ticks span:nth-child(3) {left:50%}
+.ticks span:nth-child(4) {left:75%}
+.key {justify-content:center;font-size:.91rem;flex-wrap:wrap;gap:6px 20px;margin:9px 0 14px}
+.key span {display:flex;align-items:center;gap:6px}
+.key span::before {content:"";width:15px;height:15px;border-radius:3px;background:var(--fill)}
+.playback {display:grid;grid-template-columns:100px minmax(70px,1fr) auto 74px 74px;align-items:center;gap:10px;padding-block:12px;border-top:1px solid #69938b}
+#stamp {font:700 .98rem var(--mono);text-align:center}
+#scrub {accent-color:#ffc54c;padding:0;margin:0;cursor:ew-resize}
+#onNow {color:#fff2db;font-size:.96rem;line-height:1.32}
+#onNow>button {padding:10px 14px;border-radius:7px;background:#091d20;color:inherit;text-align:left;font-size:inherit;font-weight:400;overflow-wrap:anywhere}
+#onNow button:hover:enabled {background:#234d49}
+#onNow button:enabled small {text-decoration:underline;text-underline-offset:3px}
+#evidence:not(:empty) {margin-top:12px;background:var(--white);color:var(--ink);border-radius:8px}
+#evidence :focus-visible {outline-color:var(--red)}
+#onNow b {margin-right:10px;font-family:var(--mono);color:#9eecd9}
+#onNow small {display:block;color:#b2ceca;font-family:var(--mono);margin-top:4px}
+#alerts:not(:empty) {display:block;margin-top:.8rem}
+.gameMenu {justify-content:flex-start;gap:8px;margin-top:20px;flex-wrap:wrap}
+.gameMenu button {min-height:44px;font-size:.92rem}
+#again {background:var(--green);color:white}
+#again:hover {background:#003e3c}
+#exit {margin-left:auto}
+.caveat {max-width:90ch;font-size:.95rem;color:var(--muted)}
+#receipt h3 {font-size:1.8rem;margin:22px 0 15px}
+.bill {padding:16px 18px}
+.bill p {margin:5px 0 0;font-size:1.2rem;font-weight:bold;color:var(--red)}
+.split {font-family:var(--mono);font-size:.94rem}
+.split>div {margin-top:8px;position:relative;background:var(--paper);padding:5px 8px;isolation:isolate}
+.split i {position:absolute;inset:0 auto 0 0;z-index:-1;background:#ffb59f}
+@media(max-width:900px) {
+  #playChallenge:not([hidden]) {display:grid;grid-template-columns:1fr auto}
+  #playChallenge b {grid-area:2/1/3/3}
+  .bandHead {display:grid;grid-template-columns:1fr auto;gap:4px}
+  .bandHead span {grid-area:2/1/3/3}
+  .bandHead b {min-width:0}
+  .bandHead strong {font-size:1.08rem}
+  #exit {margin-left:0}
+}
+@media(max-width:680px) {
+  #playChallenge:not([hidden]) {display:block;padding:14px}
+  #playChallenge b {display:block;margin:8px 0;font-size:1.45rem}
+  #playChallenge span:last-child {font-size:.88rem}
+  .screen {padding:16px;border-width:4px;border-radius:16px}
+  .tuning {font-size:.82rem;margin-bottom:12px;line-height:1.25}
+  .tuning b {font-size:.76rem}
+  #stations {gap:8px}
+  .puzzle {display:flex;flex-direction:column;padding:9px;margin-block:5px}
+  .puzzle b {font-size:.85rem;min-height:2.9em}
+  .puzzle p {font-size:1.2rem;flex:1}
+  .puzzle strong {font-size:1rem}
+  .tickets {gap:3px 2%}
+  .tickets i {width:7.8%;height:11px}
+  .tickets i:nth-child(10n) {margin-right:0}
+  #answers,.gameMenu {gap:6px}
+  .screen button,.gameMenu button {font-size:.89rem;padding:6px}
+  .gameMenu {display:flex}
+  .gameMenu button {flex:auto}
+  .bandHead {display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .bandHead b,.bandHead span {font-size:.94rem}
+  .stationBand {margin-top:16px}
+  .key {font-size:.83rem;gap:4px 11px;margin-block:8px}
+  .key span::before {width:12px;height:12px}
+  .playback {grid-template-columns:70px 1fr 50px 50px;gap:5px;padding:6px 0 12px}
+  #scrub {grid-area:1/1/2/5}
+  #stamp {font-size:.79rem;line-height:1.1}
+  #onNow {grid-template-columns:1fr;gap:6px;font-size:.88rem}
+  #onNow>button {padding:6px 8px}
+}
+@media(max-width:370px) {
+  #stations {grid-template-columns:1fr}
+  .puzzle {margin:0;display:grid;grid-template-columns:1fr auto;gap:5px}
+  .puzzle p {font-size:1.05rem;margin:0}
+  .puzzle b,.tickets {grid-column:1/-1;min-height:0}
+  .tickets {margin-top:0;gap:2px 1%}
+  .tickets i {width:3.5%;height:9px}
+  .playback {grid-template-columns:1fr 1fr 1fr}
+  #scrub,#stamp {grid-column:1/-1}
+  #stamp {grid-row:2;margin-bottom:6px}
+  #answers {grid-template-columns:1fr}
+}

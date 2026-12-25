@@ -2,9 +2,9 @@
 <html lang="en-CA">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Browse Canadian television logs from Halifax and Vancouver. Find a title, compare local airtimes and inspect the original record.">
+  <meta name="description" content="Guess who logged more ad time, then replay an hour of Canadian TV logs from Halifax and Vancouver. Find a title, compare local airtimes and inspect the original record.">
   <title>Halifax and Vancouver Television Logs · CoolCode</title>
-  <link rel="stylesheet" href="./style.css?v=guide"><script type="module" src="./app.mjs?v=guide"></script>
+  <link rel="stylesheet" href="./style.css?v=spot1"><link rel="stylesheet" href="./replay.css?v=spot1"><script type="module" src="./app.mjs?v=spot1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="icon" type="image/svg+xml" href="./television.svg">
 <link rel="canonical" href="https://coolcode.ca/aircheckdiary/">
@@ -21,7 +21,58 @@
     <p class="intro">What was on in Halifax and Vancouver at the same local hour?<br><a href="./across-the-dial/">Search all reporting codes →</a></p>
     <img class="television" src="./television.svg" width="430" height="228" alt="">
   </header>
-  <section aria-label="Choose a comparison" class="controls">
+  <a id="playChallenge" href="?a=CBHT&amp;b=CBUT&amp;date=2026-10-01&amp;t=72000&amp;view=ads&amp;quiz=1">
+    <span>Play along</span>
+    <b>Who watched more commercials?</b>
+    <span>Dragons’ Den · Make your pick →</span>
+  </a>
+  <section id="onAir" hidden aria-labelledby="gameTitle">
+    <div class="screen">
+      <div class="tuning"><b>Aircheck Diary</b> <span id="airDate"></span></div>
+      <h2 id="gameTitle" tabindex="-1">Who watched more commercials?</h2>
+      <div id="guess">
+        <p>Each square is one commercial. Some last longer than others.</p>
+        <div id="stations"></div>
+        <p>Which station logged <strong>more ad time</strong> in one hour?</p>
+        <div id="answers">
+          <button id="guessA"></button><button id="tie">Same time</button><button id="guessB"></button>
+        </div>
+      </div>
+      <div id="result" hidden>
+        <p id="verdict" tabindex="-1"></p>
+        <div id="strips"></div>
+        <div class="ticks" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45</span><span>60 min</span></div>
+        <div class="key">
+          <span class="show">Program</span><span class="ad">Ad</span><span class="promo">Promo</span>
+          <span class="other">Other</span><span class="gap">No row</span>
+        </div>
+        <div class="playback">
+          <button type="button" id="play" title="Play one hour in 60 seconds">▶︎ Play</button>
+          <input type="range" aria-label="Second of the hour" id="scrub" min="0" max="3599" value="0">
+          <span id="stamp"></span>
+          <button id="prevSpot" aria-label="Previous ad on either station">‹ Ad</button><button id="nextSpot" aria-label="Next ad on either station">Ad ›</button>
+        </div>
+        <div id="onNow"></div>
+        <div id="evidence"></div>
+        <small id="alerts"></small>
+      </div>
+    </div>
+    <div class="gameMenu">
+      <button id="again">Shuffle hour</button>
+      <button id="challengeLink">Copy challenge</button>
+      <button id="resultLink">Copy result</button>
+      <button id="custom">Change stations &amp; time ↓</button>
+      <button id="exit">TV listings</button>
+    </div>
+    <p id="copied" role="status"></p>
+    <div id="receipt" hidden>
+      <h3>Where did the time go?</h3>
+      <p>Each bar adds up commercials of the same length. For ads that cross the hour’s edges, only the seconds inside count.</p>
+      <div class="grid" id="math"></div>
+    </div>
+    <p class="caveat">Play compresses an hour into 60 seconds. Station logs can’t tell who actually watched. Times use each station’s local clock. Only commercials (COM) count toward the answer. Promotions (PRC, PRO) and paid programs stay separate. <a href="#sourceHeading">How to read the logs</a></p>
+  </section>
+  <section aria-label="Choose a comparison" class="controls" id="controls">
     <div class="date-control">
       <label for="date">Broadcast date</label>
       <div class="dial">
@@ -42,6 +93,7 @@
     </button>
   </section>
   <p id="notice" role="status"></p>
+  <button id="tryHour" disabled>Compare commercial time for this hour →</button>
   <section id="comparison" aria-labelledby="compHeading" tabindex="-1">
     <p class="kicker" id="archivePeriod">Television logs</p>
     <h2 id="compHeading" aria-describedby="archivePeriod when">The local listings</h2>
@@ -57,7 +109,7 @@
   </section>
   <section class="search" aria-labelledby="findHeading"><p class="kicker">Title index</p><h2 id="findHeading">Find a broadcast</h2><p><a href="./across-the-dial/">Across the Dial · Follow a title nationwide</a></p><label id="searchLabel" for="query">Search titles across four stations</label><input id="query" type="search" autocomplete="off" placeholder="Try Still Standing or Password"><small class="private">Your search stays in this browser.</small><p id="matchCount" role="status"></p><div id="matches"></div><button id="more" hidden>Show more matches</button></section>
   <section aria-labelledby="scheduleHeading"><p class="kicker">Daily index</p><h2 id="scheduleHeading">Full station schedules</h2><div class="grid" id="schedules"></div></section>
-  <section class="source" aria-labelledby="sourceHeading"><p class="kicker">From the archive</p><h2 id="sourceHeading">Read the log</h2><p id="coverage"></p><p>Each station chooses its reporting-day boundary. A time marked “next day” falls after midnight on the following calendar date. Comparisons use the clock in each city.</p><p>A program row (PGR), first segment (PFS) or paid program (PGI) opens a slot. SEG records continue a segmented program. Commercials and promotions inside a slot appear in its source rows.</p><p><a id="zipLink">Monthly CRTC ZIP</a> · <a href="https://crtc.gc.ca/eng/5000/tv14.htm">CRTC logging guide</a> · <a href="https://open.canada.ca/data/en/dataset/800106c1-0b08-401e-8be2-ac45d62e662e">Federal catalogue</a> · <a href="./data/archive.json">Coverage and file inventory</a></p></section>
+  <section class="source" aria-labelledby="sourceHeading"><p class="kicker">From the archive</p><h2 id="sourceHeading">Read the log</h2><p id="coverage"></p><p>Each station chooses its reporting-day boundary. A time marked “next day” falls after midnight on the following calendar date. Comparisons use the clock in each city.</p><p>A program row (PGR), first segment (PFS) or paid program (PGI) opens a slot. SEG records continue a segmented program. Commercials and promotions inside a slot appear in its source rows.</p><p>Each replay covers 60 minutes starting at the selected time. We use the filed start and duration of every overlapping spot, trimming it at the edges of the hour. Commercial seconds count once even when records overlap. Program rows can span breaks, so we show spots over them. Uncovered time means there’s no matching row. Press Play to follow an hour in 60 seconds. Tap either timeline or drag the slider to see what was logged at that second. Select a station’s readout to inspect its original entry. The replay uses records only, without video or audio.</p><p><a id="zipLink">Monthly CRTC ZIP</a> · <a href="https://crtc.gc.ca/eng/5000/tv14.htm">CRTC logging guide</a> · <a href="https://open.canada.ca/data/en/dataset/800106c1-0b08-401e-8be2-ac45d62e662e">Federal catalogue</a> · <a href="./data/archive.json">Coverage and file inventory</a></p></section>
   <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>
 </main><footer><a href="https://coolcode.ca/">CoolCode</a><a href="https://github.com/jsdyer/aircheckdiary">Source on GitHub</a> <a href="https://coolcode.ca/report/?tool=aircheckdiary" referrerpolicy="no-referrer">Report an issue</a></footer>
 </body></html>

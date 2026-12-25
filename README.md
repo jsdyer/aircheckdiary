@@ -3,10 +3,25 @@
 Compare Canadian television schedules on the local station clock, search a full month of titles and inspect the source rows for an airing. [Open Aircheck Diary](https://coolcode.ca/aircheckdiary/)
 
 <!-- coolcode:guide -->
-The heading identifies the television log month and both call signs. Times follow each station’s local clock. Compare September 1, 2026 at 8 p.m. Halifax’s CJCH logged Password while Vancouver’s CIVT logged Jeopardy! Masters. At 10 p.m. the titles trade places. Open a program’s source rows to see the commercial spots and segments filed inside its slot.
-The official catalogue is checked separately from the retained archive date; an unpublished next month is reported as awaiting publication.
-In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. Select ASN and pick any day to inspect the filed line. A shared feed can appear on many codes.
+Play Who watched more commercials? with two local broadcasts of Dragons’ Den. Guess which station logged more ad time, then scrub the hour and tap a readout for the original line. Only COM seconds count. Change the stations or shuffle to try another evening. To see the CTV listings trade places, compare Password and Jeopardy! Masters at 8 and 10 p.m. on September 1, 2026. In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. A shared feed can appear on many codes.
 <!-- /coolcode:guide -->
+
+## Who watched more commercials?
+
+[Play the challenge](https://coolcode.ca/aircheckdiary/?a=CBHT&b=CBUT&date=2026-10-01&t=72000&view=ads&quiz=1) or [open the answer](https://coolcode.ca/aircheckdiary/?a=CBHT&b=CBUT&date=2026-10-01&t=72000&view=ads). The CBC logs list Dragons’ Den episode 21-03 from 8 to 9 p.m. on October 1, 2026, on each city's clock. Halifax logged two more 15-second ads and one fewer 30-second ad. The total commercial time was identical. Both stations also logged 2 minutes 55 seconds of promotions.
+
+| Station | 10 s | 15 s | 30 s | Commercials | Ad time | COM lines within the original file |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Halifax CBHT | 4 | 21 | 14 | 39 | 12m 55s | 462–509 in `CBHT_202610_101121134.log` |
+| Vancouver CBUT | 4 | 19 | 15 | 38 | 12m 55s | 465–511 in `CBUT_202610_113259242.log` |
+
+These ranges include intervening promos. Open the station’s log below the replay for the individual records and their physical line numbers in the [October ZIP](https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/2026/2026-10.zip). The local capture was retrieved December 19, 2026. Filings show what each station reported. They cannot measure who watched, how many people saw an ad or which programs they skipped.
+
+- Tap either timeline, drag the slider or move one second with the arrow keys. Play compresses one hour into 60 seconds. The Ad buttons jump between commercial starts on either station. Select a readout to pause and open that exact record.
+- Compare any pair of the four local stations on a retained date. A replay needs a full hour within both reporting days. Shuffle hour keeps the stations and picks another archived evening.
+- Copy challenge shares the puzzle without the result. Copy result includes the current second. Both links include station codes, reporting date and start time. The browser fetches the usual station files from the site. Guesses stay in memory. The replay fetches no video or audio.
+
+The calculations use a half-open interval starting at the selected second and ending 3,600 seconds later. A spot counts when any part falls inside. The receipt groups the clipped lengths by second. For spots, we use the filed start and duration. For program and segment rows, the end clock takes precedence when present. Commercials (COM) appear above promotions (PRC and PRO), then other records, then the underlying program or segment (including paid programs). The timeline leaves uncovered seconds unfilled. Overlapping spot rows trigger a warning. Each second counts only once, with commercials first. Title search and the national index retain their original definitions.
 
 ## Across the Dial
 

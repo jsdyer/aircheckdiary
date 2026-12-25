@@ -1,7 +1,7 @@
 {
   "id": "aircheckdiary",
   "title": "Aircheck Diary",
-  "description": "Find reruns across Canadian TV reporting codes, compare Halifax and Vancouver stations and read the original broadcast logs.",
+  "description": "Guess who got more ad time, replay Halifax and Vancouver TV logs side by side, or trace reruns across Canada.",
   "category": "media",
   "tags": [
     "television",
@@ -13,7 +13,11 @@
     "CTV",
     "The Littlest Hobo",
     "TV reruns",
-    "STAR2"
+    "STAR2",
+    "commercials",
+    "Dragons’ Den",
+    "TV advertising",
+    "quiz"
   ],
   "icon": "tv-minimal",
   "url": "/aircheckdiary/",
@@ -22,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CRTC television logs support local schedule comparisons and a national index of PGR program entries from September 2026.",
+    "detail": "CRTC television logs supply four stations’ schedules and commercial spots plus a national index of program starts from September 2026.",
     "cadence": "Monthly",
     "probes": [
       {
