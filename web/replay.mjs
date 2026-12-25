@@ -43,7 +43,7 @@ export function renderReplay({state, dayA, dayB, stations, label, node, sourceRe
   el('challengeLink').hidden = !available;
   el('copied').replaceChildren();
   el('airDate').textContent = label + ' · ' + clock(state.t) + ' local';
-  el('gameTitle').textContent = available ? 'Who watched more commercials?' : 'Try another hour';
+  el('gameTitle').textContent = available ? 'Which station ran more ad time?' : 'Try another hour';
   for (const id of ['stations','strips','onNow','math','evidence']) el(id).replaceChildren();
   if (!available) {
     el('copied').textContent = 'This hour crosses a reporting-day boundary. Try a time that fits both station days.';

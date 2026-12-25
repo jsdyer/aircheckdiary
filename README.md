@@ -3,10 +3,10 @@
 Compare Canadian television schedules on the local station clock, search a full month of titles and inspect the source rows for an airing. [Open Aircheck Diary](https://coolcode.ca/aircheckdiary/)
 
 <!-- coolcode:guide -->
-Play Who watched more commercials? with two local broadcasts of Dragons’ Den. Guess which station logged more ad time, then scrub the hour and tap a readout for the original line. Only COM seconds count. Change the stations or shuffle to try another evening. To see the CTV listings trade places, compare Password and Jeopardy! Masters at 8 and 10 p.m. on September 1, 2026. In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. A shared feed can appear on many codes.
+Compare two local broadcasts of Dragons’ Den. Guess which station logged more ad time, then scrub the hour and tap a readout for the original line. Only COM seconds count. Change the stations or shuffle to try another evening. To see the CTV listings trade places, compare Password and Jeopardy! Masters at 8 and 10 p.m. on September 1, 2026. In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. A shared feed can appear on many codes.
 <!-- /coolcode:guide -->
 
-## Who watched more commercials?
+## Which station ran more ad time?
 
 [Play the challenge](https://coolcode.ca/aircheckdiary/?a=CBHT&b=CBUT&date=2026-10-01&t=72000&view=ads&quiz=1) or [open the answer](https://coolcode.ca/aircheckdiary/?a=CBHT&b=CBUT&date=2026-10-01&t=72000&view=ads). The CBC logs list Dragons’ Den episode 21-03 from 8 to 9 p.m. on October 1, 2026, on each city's clock. Halifax logged two more 15-second ads and one fewer 30-second ad. The total commercial time was identical. Both stations also logged 2 minutes 55 seconds of promotions.
 
